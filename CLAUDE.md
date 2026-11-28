@@ -41,6 +41,14 @@ the right one at runtime.
 
 `system_files/` mirrors the filesystem root. Config files go there at their real path.
 
+`server/` is not part of the image. It holds the daily build on the home server VM
+(192.168.1.40): `build-gnome.timer` runs `build-gnome.service` at 14:30, which pulls `main`,
+runs `just build` and `just rechunk` (chunkah, rootless), and pushes to
+`192.168.1.10:5000/gnome` as `:latest` and `:YYYYMMDD` with `--tls-verify=false`.
+sleepy-kde has the same setup as `build-plasma.*` at 13:30, so the unit names must stay
+different. The laptops still update from ghcr, because the local registry is only reachable
+on the home LAN.
+
 ## Adding an app
 
 Use the first source that has it:
@@ -77,6 +85,5 @@ Fetch the latest release rather than pinning a version, so the daily build keeps
 - Work happens on `apps-test`, then a PR into `main`.
 - GitHub Actions builds on PRs, but only publishes from `main` (on push, daily at 10:05 UTC,
   or manually). The daily build is how packages and apps get updated.
-- Local build: `just build sleepy-linux latest` (podman rejects the uppercase default name).
-  Check Justfile syntax: `just check`.
+- Local build: `just build`. Check Justfile syntax: `just check`.
 - The Justfile's VM and disk image recipes are template leftovers: `disk_config/` was removed.
