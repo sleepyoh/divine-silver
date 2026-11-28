@@ -41,6 +41,14 @@ the right one at runtime.
 
 `system_files/` mirrors the filesystem root. Config files go there at their real path.
 
+`server/` is not part of the image. It holds the daily build on the home server VM
+(192.168.1.40): `build-gnome.timer` runs `build-gnome.service` at 14:30, which pulls `main`,
+runs `just build` and `just rechunk` (chunkah, rootless), and pushes to
+`192.168.1.10:5000/gnome` as `:latest` and `:YYYYMMDD` with `--tls-verify=false`.
+sleepy-kde has the same setup as `build-plasma.*` at 13:30, so the unit names must stay
+different. The laptops still update from ghcr, because the local registry is only reachable
+on the home LAN.
+
 ## Adding an app
 
 Use the first source that has it:
