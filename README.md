@@ -1,4 +1,4 @@
-# divine-silver
+# sleepy-gnome
 
 A custom [Fedora Silverblue](https://fedoraproject.org/atomic-desktops/silverblue/) (GNOME) image for my laptops, built with bootc and based on the [Universal Blue image template](https://github.com/ublue-os/image-template).
 

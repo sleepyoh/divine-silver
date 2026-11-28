@@ -1,4 +1,4 @@
-# divine-silver (sleepy-linux)
+# sleepy-gnome (sleepy-linux)
 
 Custom Fedora Silverblue (GNOME) bootc image for my laptops. Not meant for anyone else.
 
