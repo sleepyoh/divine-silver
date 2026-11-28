@@ -1,5 +1,5 @@
 [Unit]
-Description=Daily divine-silver (gnome) build at 14:30
+Description=Daily sleepy-gnome build at 14:30
 
 [Timer]
 OnCalendar=*-*-* 14:30:00

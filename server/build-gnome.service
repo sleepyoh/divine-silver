@@ -1,13 +1,13 @@
 [Unit]
-Description=Build divine-silver (gnome) and push to the local registry
+Description=Build sleepy-gnome and push to the local registry
 Wants=network-online.target
 After=network-online.target
 
 [Service]
 Type=oneshot
-WorkingDirectory=%h/divine-silver
+WorkingDirectory=%h/sleepy-gnome
 Environment=BUILDAH_LAYERS=false
 # Update the clone first, as a separate step, so the script is never replaced while it runs
-ExecStartPre=/usr/bin/git fetch https://github.com/sleepyoh/divine-silver.git main
+ExecStartPre=/usr/bin/git fetch https://github.com/sleepyoh/sleepy-gnome.git main
 ExecStartPre=/usr/bin/git reset --hard FETCH_HEAD
-ExecStart=%h/divine-silver/server/build-gnome.sh
+ExecStart=%h/sleepy-gnome/server/build-gnome.sh
