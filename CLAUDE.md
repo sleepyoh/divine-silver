@@ -77,6 +77,5 @@ Fetch the latest release rather than pinning a version, so the daily build keeps
 - Work happens on `apps-test`, then a PR into `main`.
 - GitHub Actions builds on PRs, but only publishes from `main` (on push, daily at 10:05 UTC,
   or manually). The daily build is how packages and apps get updated.
-- Local build: `just build sleepy-linux latest` (podman rejects the uppercase default name).
-  Check Justfile syntax: `just check`.
+- Local build: `just build`. Check Justfile syntax: `just check`.
 - The Justfile's VM and disk image recipes are template leftovers: `disk_config/` was removed.
