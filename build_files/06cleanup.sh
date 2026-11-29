@@ -20,6 +20,10 @@ rm -rf /run/dnf /run/gluster /run/selinux-policy /run/setrans
 # Remove dnf's per-repo state (countme files) from the build
 rm -rf /var/lib/dnf/repos
 
+# Remove menu entries for terminal programs; they're still run from the terminal.
+rm -f /usr/share/applications/btop.desktop \
+      /usr/share/applications/htop.desktop
+
 # Not needed: /tmp is a tmpfs mount in the Containerfile, so it never ends up in the image.
 # Uncomment if that mount is ever removed.
 #rm -rf /tmp/*
