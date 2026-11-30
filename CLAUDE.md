@@ -41,12 +41,14 @@ the right one at runtime.
 
 `system_files/` mirrors the filesystem root. Config files go there at their real path.
 
-`server/` is not part of the image. It holds the daily build on the home server VM
-(192.168.1.40): `build-gnome.timer` runs `build-gnome.service` at 14:30, which pulls `main`,
-runs `just build` and `just rechunk` (chunkah, rootless), and pushes to
+The daily build on the home server VM is in its own repo, `~/Documents/Github/Registry-local`
+(`server-gnome/`), outside this image repo. On the VM (192.168.1.40): `build-gnome.timer` runs
+`build-gnome.service` at 14:30, which runs `just build` and `just rechunk` (chunkah, rootless), and pushes to
 `192.168.1.10:5000/gnome` as `:latest` and `:YYYYMMDD` with `--tls-verify=false`.
 sleepy-kde has the same setup as `build-plasma.*` at 13:30, so the unit names must stay
-different. The laptops still update from ghcr, because the local registry is only reachable
+different. The VM doesn't fetch from GitHub: `origin` on the PC has two push URLs, so one
+`git push` updates both GitHub and `~/sleepy-gnome` on the VM (`receive.denyCurrentBranch=updateInstead`).
+Don't push while `build-gnome.service` is running. The laptops still update from ghcr, because the local registry is only reachable
 on the home LAN.
 
 ## Adding an app

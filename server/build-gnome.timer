@@ -1,9 +1,0 @@
-[Unit]
-Description=Daily sleepy-gnome build at 14:30
-
-[Timer]
-OnCalendar=*-*-* 14:30:00
-Persistent=true
-
-[Install]
-WantedBy=timers.target
